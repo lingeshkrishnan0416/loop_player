@@ -1,0 +1,284 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: white;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.music-player-container {
+    width: 100%;
+    max-width: 500px;
+}
+
+.player-card {
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Thumbnail */
+.thumbnail-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.thumbnail {
+    width: 300px;
+    height: 300px;
+    background-color: #f5f5f5;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.thumbnail-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Track Info */
+.track-info {
+    text-align: center;
+}
+
+.track-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.track-time {
+    font-size: 14px;
+    color: #666;
+}
+
+/* File Input */
+.file-input-container {
+    display: flex;
+    justify-content: center;
+}
+
+.file-label {
+    background-color: black;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+    display: inline-block;
+}
+
+.file-label:hover {
+    opacity: 0.8;
+}
+
+.file-label:active {
+    opacity: 0.6;
+}
+
+/* Slider Container */
+.slider-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.slider-wrapper {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    margin: 20px 0;
+}
+
+.slider-track {
+    position: relative;
+    width: 100%;
+    height: 6px;
+    background-color: #e0e0e0;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.slider-progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background-color: #666;
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.loop-zone {
+    position: absolute;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+    pointer-events: none;
+    border: 1px dashed #333;
+}
+
+.slider-handle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: black;
+    border-radius: 50%;
+    cursor: grab;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.1s;
+    z-index: 10;
+}
+
+.slider-handle:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+.slider-handle:active {
+    cursor: grabbing;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.start-handle {
+    background-color: #4CAF50;
+}
+
+.end-handle {
+    background-color: #f44336;
+}
+
+.current-handle {
+    background-color: black;
+    width: 12px;
+    height: 12px;
+    z-index: 5;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #666;
+}
+
+.loop-start-label,
+.loop-end-label {
+    display: flex;
+    gap: 4px;
+}
+
+.loop-controls {
+    display: flex;
+    justify-content: center;
+}
+
+.loop-btn {
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.loop-btn:hover {
+    opacity: 0.8;
+}
+
+.loop-btn:active {
+    opacity: 0.6;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.control-btn {
+    background-color: black;
+    color: white;
+    border: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.play-pause-btn {
+    width: 72px;
+    height: 72px;
+}
+
+.control-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+.play-pause-btn svg {
+    width: 32px;
+    height: 32px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .thumbnail {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .player-card {
+        padding: 20px;
+    }
+}

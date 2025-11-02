@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="music-player-container">
+        <div class="player-card">
+            <!-- Square Thumbnail -->
+            <div class="thumbnail-container">
+                <div class="thumbnail" id="thumbnail">
+                    <div class="thumbnail-placeholder">
+                        <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+                            <rect width="100" height="100" fill="#f0f0f0"/>
+                            <path d="M40 30L70 50L40 70V30Z" fill="#ccc"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Track Info -->
+            <div class="track-info">
+                <h2 class="track-title" id="trackTitle">No Track Loaded</h2>
+                <p class="track-time" id="trackTime">00:00 / 00:00</p>
+            </div>
+
+            <!-- File Input -->
+            <div class="file-input-container">
+                <label for="audioFile" class="file-label">
+                    <span>Choose Audio File</span>
+                    <input type="file" id="audioFile" accept="audio/*" hidden>
+                </label>
+            </div>
+
+            <!-- Loop Slider -->
+            <div class="slider-container">
+                <div class="slider-wrapper">
+                    <div class="slider-track" id="sliderTrack">
+                        <div class="slider-progress" id="sliderProgress"></div>
+                        <div class="loop-zone" id="loopZone"></div>
+                        <div class="slider-handle start-handle" id="startHandle"></div>
+                        <div class="slider-handle end-handle" id="endHandle"></div>
+                        <div class="slider-handle current-handle" id="currentHandle"></div>
+                    </div>
+                </div>
+                <div class="slider-labels">
+                    <div class="loop-start-label">
+                        <span>Start:</span>
+                        <span id="startTime">00:00</span>
+                    </div>
+                    <div class="loop-end-label">
+                        <span>End:</span>
+                        <span id="endTime">00:00</span>
+                    </div>
+                </div>
+                <div class="loop-controls">
+                    <button class="loop-btn" id="resetLoopBtn">Reset Loop</button>
+                </div>
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="controls">
+                <button class="control-btn" id="previousBtn" title="Previous">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 6H8V18H6V6ZM18 6L10 12L18 18V6Z" fill="currentColor"/>
+                    </svg>
+                </button>
+                <button class="control-btn play-pause-btn" id="playPauseBtn" title="Play/Pause">
+                    <svg class="play-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                    </svg>
+                    <svg class="pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+                        <path d="M6 4H10V20H6V4ZM14 4H18V20H14V4Z" fill="currentColor"/>
+                    </svg>
+                </button>
+                <button class="control-btn" id="nextBtn" title="Next">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 18H8V6H6V18ZM16 6L16 18L8 12L16 6Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
